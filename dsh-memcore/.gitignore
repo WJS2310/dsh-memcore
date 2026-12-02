@@ -1,0 +1,23 @@
+# ===== Python 运行残留 =====
+# ⚠ 只列 .pyc / .pyo，绝不能用 *.py[cod]——那会匹配 .pyd，
+#   把随包携带的 zstandard 二进制（cp312 的 .pyd）排除掉，clone 下来就跑不了。
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+
+# ===== SQLite 连接伴随文件（关掉 DSH 后会自己消失）=====
+*.db-wal
+*.db-shm
+
+# ===== 写入池里的真实数据：绝不能进公开仓库 =====
+# 写入池/README.md 和 .gitkeep 不受影响（只忽略这两个目录里的数据文件）
+写入池/原文池提取/*.zstd
+写入池/原文池提取/*.jsonl
+写入池/纪要池提取/*.md
+
+# ===== 本机运行痕迹 =====
+*.log
+.DS_Store
+Thumbs.db
