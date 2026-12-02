@@ -1,0 +1,33 @@
+{
+  "name": "dsh-memcore",
+  "version": "0.1.0",
+  "description": "记忆引擎（dsh-memcore）：把 Python memcore 检索系统接到 DSH。工具式递关键词与编号；agent/pre-step 单钩子在思考前递一句查记忆提醒。设置页管写入池、目标会话白名单、触发词、节流、提醒文案、运行日志。",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "keywords": ["deepseek-harness", "dsh-plugin", "memory", "retrieval", "tool"],
+  "main": "lib/host.js",
+  "exports": {
+    ".": "./lib/host.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "程序",
+    "写入池",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": ["slots"],
+      "external": ["react"]
+    }
+  }
+}

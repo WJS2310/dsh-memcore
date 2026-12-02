@@ -1,0 +1,8 @@
+# DSH「记忆引擎」（dsh-memcore）
+# 这一行同时激活宿主半边和 package.json 里 dsh.client 声明的网页半边。
+#
+# ⚠ id 就是日志前缀 / 命名空间；name 必须等于包名（= node_modules 里的目录名）。
+# ⚠ 配置不写在 patch 里：走 $DSH_HOME/dsh-memcore-config.json（设置页保存）。
+- insert:
+    - id: memcore
+      name: 'dsh-memcore'
